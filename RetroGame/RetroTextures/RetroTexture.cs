@@ -71,8 +71,10 @@ public class RetroTexture : Texture2D
         
     public static void PlotCell(RetroTexture targetTexture, int cellIndex, Bitmap bitmap)
     {
-        ArgumentNullException.ThrowIfNull(targetTexture);
-        ArgumentNullException.ThrowIfNull(bitmap);
+        if (targetTexture == null)
+            throw new ArgumentNullException(nameof(targetTexture));
+        if (bitmap == null)
+            throw new ArgumentNullException(nameof(bitmap));
         var bounds = targetTexture.GetCellBounds(cellIndex);
 
         if (bitmap.Width != bounds.Width || bitmap.Height != bounds.Height)
@@ -114,6 +116,10 @@ public class RetroTexture : Texture2D
 
     public void SetData(Texture2D source)
     {
+        if (source == null)
+            throw new ArgumentNullException(nameof(source));
+        if (source.Width != Width || source.Height != Height)
+            throw new ArgumentException("Source dimensions must match the destination texture.", nameof(source));
         var data = new Color[source.Width * source.Height];
         source.GetData(data);
         SetData(data);
@@ -122,11 +128,21 @@ public class RetroTexture : Texture2D
     public static RetroTexture LoadContent(GraphicsDevice graphicsDevice, ContentManager content, int cellWidth, int cellHeight, int cellCount, string resourceName) =>
         LoadContent(graphicsDevice, content, cellWidth, cellHeight, cellCount, 1, resourceName);
 
+    /// <summary>Creates a texture owned by the caller, which must dispose it.
+    /// The source texture remains owned by the content manager.</summary>
     public static RetroTexture LoadContent(GraphicsDevice graphicsDevice, ContentManager content, int cellWidth, int cellHeight, int cellCountX, int cellCountY, string resourceName)
     {
         var result = new RetroTexture(graphicsDevice, cellWidth, cellHeight, cellCountX, cellCountY);
-        result.SetData(content.Load<Texture2D>(resourceName));
-        return result;
+        try
+        {
+            result.SetData(content.Load<Texture2D>(resourceName));
+            return result;
+        }
+        catch
+        {
+            result.Dispose();
+            throw;
+        }
     }
 
     public void Draw(SpriteBatch spriteBatch, int cellIndex, int x, int y) =>

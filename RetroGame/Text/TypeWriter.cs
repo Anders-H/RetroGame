@@ -63,12 +63,12 @@ public class TypeWriter : ISceneActor
 
         if (_rows.Count > 0)
         {
-            _visibleRows[^1] = _rows[0];
+            _visibleRows[_visibleRows.Length - 1] = _rows[0];
             _rows.RemoveAt(0);
         }
         else
         {
-            _visibleRows[^1] = "";
+            _visibleRows[_visibleRows.Length - 1] = "";
         }
     }
 

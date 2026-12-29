@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Versioning;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,7 +10,6 @@ using RetroGame.Sprites;
 
 namespace TextureScaffolding;
 
-[SupportedOSPlatform("windows")]
 public class Game1 : RetroGame.RetroGame
 {
     public static RetroTexture Texture;
@@ -63,7 +61,6 @@ public class Game1 : RetroGame.RetroGame
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class AnimationTextureScene : Scene
 {
     private int _dly;
@@ -111,7 +108,6 @@ public class AnimationTextureScene : Scene
         Game1.Texture.Draw(spriteBatch, _frame, _x, 20);
 }
 
-[SupportedOSPlatform("windows")]
 public class CyclicSpriteScene : Scene
 {
     private float _xSpeed = 0.3f;

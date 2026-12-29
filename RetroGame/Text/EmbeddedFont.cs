@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace RetroGame.Text;
@@ -15,7 +16,20 @@ internal static class EmbeddedFont
     {
         using var stream = typeof(EmbeddedFont).Assembly.GetManifestResourceStream("RetroGame.Font.png")
             ?? throw new InvalidOperationException("The embedded RetroGame font is missing.");
-        var texture = Texture2D.FromStream(device, stream, ProcessPixels);
+        var texture = Texture2D.FromStream(device, stream);
+        try
+        {
+            var pixels = new Color[texture.Width * texture.Height];
+            texture.GetData(pixels);
+            for (var i = 0; i < pixels.Length; i++)
+                pixels[i] = ProcessColor(pixels[i]);
+            texture.SetData(pixels);
+        }
+        catch
+        {
+            texture.Dispose();
+            throw;
+        }
         // Fonts belong to their device, rather than whichever game draws text first.
         device.Disposing += (_, _) =>
         {
@@ -25,17 +39,24 @@ internal static class EmbeddedFont
         return texture;
     }
 
-    internal static void ProcessPixels(byte[] pixels)
+    private static Color ProcessColor(Color color)
     {
         // Match the former content pipeline: magenta color key and premultiplied alpha.
+        if (color == Color.Magenta)
+            return Color.Transparent;
+        return new Color((byte)(color.R * color.A / 255),
+            (byte)(color.G * color.A / 255), (byte)(color.B * color.A / 255), color.A);
+    }
+
+    internal static void ProcessPixels(byte[] pixels)
+    {
         for (var i = 0; i < pixels.Length; i += 4)
         {
-            if (pixels[i] == 255 && pixels[i + 1] == 0 && pixels[i + 2] == 255 && pixels[i + 3] == 255)
-                pixels[i + 3] = 0;
-            var alpha = pixels[i + 3];
-            pixels[i] = (byte)(pixels[i] * alpha / 255);
-            pixels[i + 1] = (byte)(pixels[i + 1] * alpha / 255);
-            pixels[i + 2] = (byte)(pixels[i + 2] * alpha / 255);
+            var color = ProcessColor(new Color(pixels[i], pixels[i + 1], pixels[i + 2], pixels[i + 3]));
+            pixels[i] = color.R;
+            pixels[i + 1] = color.G;
+            pixels[i + 2] = color.B;
+            pixels[i + 3] = color.A;
         }
     }
 }

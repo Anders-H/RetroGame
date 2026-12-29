@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HighScoreTest", "HighScoreT
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RetroGame.Tests", "RetroGame.Tests\RetroGame.Tests.csproj", "{694BCA33-52A0-4BFC-BCBF-58018EC77B08}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VideoDemo", "VideoDemo\VideoDemo.csproj", "{9E7F5D2A-5DA5-4424-86B2-6254A6614591}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -93,6 +95,10 @@ Global
 		{694BCA33-52A0-4BFC-BCBF-58018EC77B08}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{694BCA33-52A0-4BFC-BCBF-58018EC77B08}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{694BCA33-52A0-4BFC-BCBF-58018EC77B08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9E7F5D2A-5DA5-4424-86B2-6254A6614591}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E7F5D2A-5DA5-4424-86B2-6254A6614591}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E7F5D2A-5DA5-4424-86B2-6254A6614591}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E7F5D2A-5DA5-4424-86B2-6254A6614591}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

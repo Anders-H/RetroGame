@@ -154,6 +154,22 @@ internal static class PetsciiHelper
     internal static Petscii GetCharacter(char c) =>
         c switch
         {
+            '[' => Petscii.LeftBracket,
+            '£' => Petscii.Pound,
+            ']' => Petscii.RightBracket,
+            '↑' => Petscii.Up,
+            '←' => Petscii.Left,
+            '"' => Petscii.Quote,
+            '#' => Petscii.Hash,
+            '$' => Petscii.Dollar,
+            '%' => Petscii.Percent,
+            '&' => Petscii.Amp,
+            '/' => Petscii.Slash,
+            ';' => Petscii.Semicolon,
+            '<' => Petscii.LessThan,
+            '=' => Petscii.EqualsTo,
+            '>' => Petscii.GreaterThan,
+            '?' => Petscii.Question,
             '@' => Petscii.At,
             'a' => Petscii.A,
             'b' => Petscii.B,
@@ -234,6 +250,6 @@ internal static class PetsciiHelper
             'Ö' => Petscii.ShiftÖ,
             '*' => Petscii.Asterisk,
             '\'' => Petscii.Apos,
-            _ => throw new ArgumentOutOfRangeException(c.ToString())
+            _ => Petscii.Question
         };
 }

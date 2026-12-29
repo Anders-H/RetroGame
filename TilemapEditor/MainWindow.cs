@@ -2,7 +2,6 @@
 
 namespace TilemapEditor;
 
-[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public partial class MainWindow : Form
 {
     private string? _filename;

@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Runtime.Versioning;
 
 namespace BatchDemo;
 
-[SupportedOSPlatform("windows")]
 public static class Program
 {
     [STAThread]

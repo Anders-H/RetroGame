@@ -12,8 +12,10 @@ public class CollisionSprite : Sprite
         
     public CollisionSprite(CollisionTexture texture, params int[] cells)
     {
-        ArgumentNullException.ThrowIfNull(texture);
-        ArgumentNullException.ThrowIfNull(cells);
+        if (texture == null)
+            throw new ArgumentNullException(nameof(texture));
+        if (cells == null)
+            throw new ArgumentNullException(nameof(cells));
 
         if (cells.Length == 0)
             throw new ArgumentException("At least one cell is required.", nameof(cells));

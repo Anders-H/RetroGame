@@ -32,6 +32,12 @@ public class Tilemap : ISceneActor
         if (tileSize.X <= 0 || tileSize.Y <= 0)
             throw new ArgumentOutOfRangeException(nameof(tileSize));
 
+        if (texture == null)
+            throw new ArgumentNullException(nameof(texture));
+        if (tileSize.X != texture.CellWidth || tileSize.Y != texture.CellHeight)
+            throw new ArgumentException("Tile size must match the texture cell size.", nameof(tileSize));
+        if (displaySize.X <= 0 || displaySize.Y <= 0)
+            throw new ArgumentOutOfRangeException(nameof(displaySize));
         CurrentTexture = texture;
         GridSize = gridSize;
         TileSize = tileSize;
@@ -105,6 +111,8 @@ public class Tilemap : ISceneActor
         if (y < 0 || y >= GridSize.Y)
             throw new ArgumentOutOfRangeException(nameof(y));
 
+        if (value.HasValue && (value.Value < 0 || value.Value >= CurrentTexture.CellCount))
+            throw new ArgumentOutOfRangeException(nameof(value));
         _tiles[x, y] = value;
     }
 

@@ -1,6 +1,5 @@
 ﻿namespace TilemapEditor;
 
-[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 internal static class Program
 {
     [STAThread]

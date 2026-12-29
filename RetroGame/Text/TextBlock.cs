@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using RetroGame.Scene;
@@ -63,6 +64,9 @@ public class TextBlock : ISceneActor
     }
     public void AppendRows(string text, int tickDelay, bool appendLinebreak)
     {
+        if (tickDelay <= 0)
+            throw new ArgumentOutOfRangeException(nameof(tickDelay));
+
         if (text == null || text.Length <= 0)
             return;
 
@@ -76,7 +80,7 @@ public class TextBlock : ISceneActor
         else
         {
             if (_pendingAppendingCharacters.Length > 1 && _pendingAppendingCharacters.Last() == '|')
-                _pendingAppendingCharacters = _pendingAppendingCharacters[..^1];
+                _pendingAppendingCharacters = _pendingAppendingCharacters.Substring(0, _pendingAppendingCharacters.Length - 1);
         }
 
         _pendingAppendingCharactersPointer = -1;

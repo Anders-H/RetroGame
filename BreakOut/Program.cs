@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Runtime.Versioning;
 
 namespace BreakOut;
 
-[SupportedOSPlatform("windows")]
 public static class Program
 {
     [STAThread]

@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Versioning;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -12,7 +11,6 @@ using RetroGame.Sprites;
 
 namespace MouseDemo;
 
-[SupportedOSPlatform("windows")]
 public class Game1 : RetroGame.RetroGame
 {
     public static RetroTexture PointerTexture { get; set; }
@@ -39,7 +37,6 @@ public class MousePointer : Sprite
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class Stamp : Sprite
 {
     public Stamp()
@@ -52,7 +49,6 @@ public class Stamp : Sprite
         new Rectangle(IntX, IntY, Width, Height).Intersects(new Rectangle(p, new Point(1, 1)));
 }
 
-[SupportedOSPlatform("windows")]
 public class MyScene : Scene
 {
     private KeyboardStateChecker Keyboard { get; } = new();
@@ -67,17 +63,19 @@ public class MyScene : Scene
 
     public override void Update(GameTime gameTime, ulong ticks)
     {
-        MousePointer.X = Mouse.Location.X - 2;
-        MousePointer.Y = Mouse.Location.Y - 2;
-
-        if (Mouse.LeftButtonPressed)
-            MouseStamps.Add(new Stamp { X = Mouse.Location.X - 12, Y = Mouse.Location.Y - 12 });
-        else if (Mouse.RightButtonPressed)
-            MouseStamps.Remove(MouseStamps.FirstOrDefault(x => x.Intersects(Mouse.Location)));
-
+        base.Update(gameTime, ticks);
         if (Keyboard.IsKeyPressed(Keys.Escape))
             Exit();
-        base.Update(gameTime, ticks);
+        if (!Parent.TryScreenToLogical(Mouse.Location, out var location))
+            return;
+        MousePointer.X = location.X - 2;
+        MousePointer.Y = location.Y - 2;
+
+        if (Mouse.LeftButtonPressed)
+            MouseStamps.Add(new Stamp { X = location.X - 12, Y = location.Y - 12 });
+        else if (Mouse.RightButtonPressed)
+            MouseStamps.Remove(MouseStamps.FirstOrDefault(x => x.Intersects(location)));
+
     }
 
     public override void Draw(GameTime gameTime, ulong ticks, SpriteBatch spriteBatch)

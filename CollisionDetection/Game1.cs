@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Versioning;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -22,7 +21,6 @@ public class Game1 : RetroGame.RetroGame
     {
     }
 
-    [SupportedOSPlatform("windows")]
     protected override void LoadContent()
     {
         if (GraphicsDevice == null)
@@ -91,7 +89,6 @@ public class CollisionSpriteWithMovement : CollisionSprite, IRetroActor
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class CollisionScene : Scene
 {
     private KeyboardStateChecker Keyboard { get; } = new();

@@ -4,11 +4,9 @@ using Microsoft.Xna.Framework.Input;
 using RetroGame.Input;
 using RetroGame.Scene;
 using RetroGame.Sprites;
-using System.Runtime.Versioning;
 
 namespace BreakOut;
 
-[SupportedOSPlatform("windows")]
 public class GameScene : Scene
 {
     private KeyboardStateChecker Keyboard { get; } = new();
@@ -38,7 +36,6 @@ public class GameScene : Scene
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class Bat : Sprite, IRetroDrawable
 {
     public Bat()
@@ -71,7 +68,6 @@ public class Bat : Sprite, IRetroDrawable
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class Ball : Sprite, IRetroDrawable
 {
     public int SpeedX { get; set; }

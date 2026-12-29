@@ -9,7 +9,6 @@ using RetroGame.Text;
 
 namespace BreakOut;
 
-[SupportedOSPlatform("windows")]
 public class Game1 : RetroGame.RetroGame
 {
     public static RetroTexture Flip { get; set; }
@@ -28,7 +27,6 @@ public class Game1 : RetroGame.RetroGame
     }
 }
 
-[SupportedOSPlatform("windows")]
 public class ContentLoader : ContentLoaderScene
 {
     public ContentLoader(RetroGame.RetroGame parent) : base(parent)

@@ -37,8 +37,10 @@ public class RetroGame : Game
 
     public RetroGame(int resolutionWidth, int resolutionHeight, RetroDisplayMode displayMode, bool border)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(resolutionWidth);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(resolutionHeight);
+        if (resolutionWidth <= 0)
+            throw new ArgumentOutOfRangeException(nameof(resolutionWidth));
+        if (resolutionHeight <= 0)
+            throw new ArgumentOutOfRangeException(nameof(resolutionHeight));
         Border = border;
         BorderColor = ColorPaletteHelper.GetColor(ColorPalette.LightBlue);
         BackColor = ColorPaletteHelper.GetColor(ColorPalette.Blue);
@@ -100,6 +102,22 @@ public class RetroGame : Game
         var width = Math.Max(1, (int)(resolutionWidth * scale));
         var height = Math.Max(1, (int)(resolutionHeight * scale));
         return new Rectangle((physicalWidth - width) / 2, (physicalHeight - height) / 2, width, height);
+    }
+
+    /// <summary>Maps a window position to logical pixels; returns false outside the game image.</summary>
+    public bool TryScreenToLogical(Point screen, out Point logical) =>
+        TryScreenToLogical(screen, GetDestinationBounds(PhysicalWidth, PhysicalHeight,
+            ResolutionWidth, ResolutionHeight, Border), ResolutionWidth, ResolutionHeight, out logical);
+
+    internal static bool TryScreenToLogical(Point screen, Rectangle destination,
+        int width, int height, out Point logical)
+    {
+        logical = default;
+        if (!destination.Contains(screen))
+            return false;
+        logical = new Point((int)((long)(screen.X - destination.X) * width / destination.Width),
+            (int)((long)(screen.Y - destination.Y) * height / destination.Height));
+        return true;
     }
 
     protected sealed override void Draw(GameTime gameTime)

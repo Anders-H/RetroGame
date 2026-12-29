@@ -19,14 +19,16 @@ public abstract class Scene
         
     public virtual void Update(GameTime gameTime, ulong ticks)
     {
-        foreach (var actor in _autoUpdate)
-            actor.Act(ticks);
+        var count = _autoUpdate.Count;
+        for (var i = 0; i < count; i++)
+            _autoUpdate[i].Act(ticks);
     }
         
     public virtual void Draw(GameTime gameTime, ulong ticks, SpriteBatch spriteBatch)
     {
-        foreach (var drawable in _autoDraw)
-            drawable.Draw(spriteBatch, ticks);
+        var count = _autoDraw.Count;
+        for (var i = 0; i < count; i++)
+            _autoDraw[i].Draw(spriteBatch, ticks);
     }
         
     internal void Advance(GameTime gameTime)

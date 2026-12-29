@@ -119,7 +119,7 @@ public class HighScoreList : ISceneActor
     }
 
     public bool Qualify(int score) =>
-        _items.Count < MaxItems || score >= _items[^1].Score;
+        _items.Count < MaxItems || score >= _items[_items.Count - 1].Score;
 
     private void RefreshStrings()
     {
@@ -207,7 +207,7 @@ public class HighScoreList : ISceneActor
 
         var index = 3 - _charactersLeftToEdit;
         var item = _items[_editingIndex];
-        item.Name = item.Name[..index] + character + new string(' ', 2 - index);
+        item.Name = item.Name.Substring(0, index) + character + new string(' ', 2 - index);
         _charactersLeftToEdit--;
         _typableCharactersIndex = 0;
     }

@@ -1,14 +1,14 @@
 # RetroGame
 Support classes for creating retro games using MonoGame.
 
-Use project template: MonoGame Windows Desktop Application (OpenGL).
+The library and all demos and tests target .NET Framework 4.8. They use SDK-style projects and MonoGame 3.8.0.1641, whose packages include .NET Framework assemblies.
 
 ## Getting started
-1. Make sure you have MonoGame extension for Visual Studio 2022 installed, version 3.8 or higher.
+1. Install Visual Studio 2022 17.8 or newer with .NET desktop development and the .NET Framework 4.8 targeting pack, or use a .NET 8 or newer SDK for command-line builds on Windows.
 
-2. Create a MonoGame project of type "MonoGame Windows Desktop Application". Target framework should be .NET 8.0 for Windows (net8.0-windows).
+2. Create an SDK-style project targeting net48. Modern C# syntax is enabled with C# 12; this is a compiler requirement and does not change the application's .NET Framework runtime.
 
-3. Add a reference to RetroGame. (Nuget package not yet available.)
+3. Reference RetroGame and MonoGame.Framework.WindowsDX 3.8.0.1641 (used by the demos), or MonoGame.Framework.DesktopGL 3.8.0.1641 (used by the graphics tests). Choose one MonoGame backend per application. NuGet packaging of RetroGame is not yet available.
 
 4. As shown in included examples, your game should inherit the `RetroGame` class in the RetroGame library and override the `LoadContent` method to load content and set startscene.
 
@@ -42,8 +42,28 @@ Tilemaps support both scrolling directions and speeds greater than a tile per up
 
 ## Tests
 
-Run `dotnet test RetroGame.Tests/RetroGame.Tests.csproj`. The suite includes logic regressions and a graphics integration test that creates a MonoGame DesktopGL device without starting the interactive game loop. The graphics test requires a working OpenGL environment.
+Run `dotnet test RetroGame.Tests/RetroGame.Tests.csproj`. The suite includes logic regressions and a graphics integration test that creates a MonoGame DesktopGL device without starting the interactive game loop. The graphics tests require a working OpenGL environment and run sequentially in the shared Graphics test collection to avoid concurrent SDL window/device creation. Shadow copying is disabled in xunit.runner.json so native SDL/OpenAL libraries are resolved beside the test assembly.
 
 ## Games
 
  - [Secret Agent Man](https://github.com/Anders-H/Secret-Agent-Man)
+
+## Robustness and ownership
+
+Actors added to a scene during an update or draw are first called on the next pass of that kind. Batch additions and removals requested during an update or draw are applied in order after the pass; new sprites can be drawn that frame but start updating on the next update. Removing from an empty batch does nothing.
+
+Text append delays and cyclic animation delays must be positive. Unsupported text characters render as question marks. Cyclic sprites copy and validate their animation cells. Tilemaps require a non-null texture, positive display dimensions, tile dimensions matching the atlas cells, and valid tile indices; use null to clear a tile.
+
+Use `game.TryScreenToLogical(mouse.Location, out var logical)` for mouse input with scaling, fullscreen or borders. It returns false for positions outside the rendered game image. MouseDemo shows its use.
+
+Textures returned by `RetroTexture.LoadContent` belong to the caller and must be disposed. The source texture remains owned by the content manager. Texture copies require matching dimensions, and failed content loads dispose their partially created destination.
+
+## Building for .NET Framework 4.8
+
+Run `dotnet build RetroGame.sln -c Release` and `dotnet test RetroGame.Tests/RetroGame.Tests.csproj -c Release` on Windows. The solution includes all 14 projects, including VideoDemo. Build outputs are under each project's `bin/Release/net48` folder. Running the applications requires .NET Framework 4.8.
+
+Content projects use MonoGame.Content.Builder.Task 3.8.0.1641 and explicit .mgcb references. The builder is bundled in that NuGet package, so dotnet-tool manifests are not required. Directory.Build.targets runs the legacy MGCB build tool with major runtime roll-forward on the installed modern .NET runtime; the applications themselves still target net48. To force a fresh content build, use `dotnet build RetroGame.sln -c Release -p:MonoGameMGCBAdditionalArguments=/rebuild`.
+
+VideoDemo uses WindowsDX because MonoGame 3.8.0 DesktopGL does not provide Video or VideoPlayer. Content platform settings match the runtime backend. Legacy packages.config files have been removed; PackageReference is the source of package dependencies.
+
+The hidden startup checks cover demo initialization and the editor's resource loading. VideoDemo playback still needs a visible desktop check; a hidden window does not verify video rendering. The demo starts playback after graphics initialization and uses the existing SpriteBatch, waiting for the first decoded frame.
